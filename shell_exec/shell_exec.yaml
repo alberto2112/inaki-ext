@@ -1,0 +1,16 @@
+id: "shell_exec"
+name: "Shell Exec"
+description: "Runs shell commands on the local system"
+instructions: |
+  When the user asks to run a command, script, or explore the filesystem,
+  use the shell_exec tool. NEVER use destructive flags without explicit
+  confirmation from the user. You can use tool output to iterate next steps.
+  Report the final output verbatim without interpreting it.
+tags:
+  - "shell"
+  - "command"
+  - "terminal"
+  - "sistema"
+  - "ejecuta"
+  - "execute"
+  - "exec"

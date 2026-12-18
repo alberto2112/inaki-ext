@@ -1,0 +1,95 @@
+id: "tool_factory"
+name: "Tool Factory"
+description: "Meta-tool que genera nuevas tools y skills en el sistema de extensiones"
+instructions: |
+  ## Cuándo usar `create_tool`
+
+  Usa la tool `create_tool` cuando el usuario quiera crear una nueva herramienta
+  (tool) o habilidad (skill) para el sistema Iñaki. Esta meta-tool genera todo el scaffolding necesario:
+  manifest.py, tool Python con clase placeholder, __init__.py, y opcionalmente
+  el YAML de skill.
+
+  ## Flujo típico
+
+  1. El usuario describe qué tool quiere crear y qué parámetros necesita.
+  2. Tú diseñas el `parameters_schema` (JSON Schema como dict de Python).
+  3. PREGUNTATE: ¿la tool necesita credenciales (API key, token, password)?
+     Si sí → pasá `credential_fields` (ver sección siguiente).
+  4. Invocas `create_tool` con:
+     - `new_tool_name`: nombre en snake_case
+     - `tool_description`: frase descriptiva
+     - `parameters_schema`: dict con type, properties, required
+     - `extension_name`: (opcional) nombre del directorio
+     - `skill_instructions`: (opcional) instrucciones markdown para la skill
+     - `credential_fields`: (opcional) campos sensibles, ej: ["api_key"]
+     - `config_fields`: (opcional) configurables no sensibles, ej: ["base_url"]
+  5. La tool se crea con un placeholder. Luego editas el archivo .py generado
+     para implementar la lógica real.
+  6. El usuario debe reiniciar el daemon para que la extensión se cargue.
+
+  ## Tools con credenciales — Tool Config Protocol
+
+  Si pasás `credential_fields`, el scaffold generado adopta el protocolo
+  estándar del sistema (core/ports/outbound/tool_config_port.py):
+
+  - La clase declara `config_namespace` y recibe `config_store` inyectado.
+  - Expone `operation=configure` y `operation=show_config`: el usuario carga
+    las credenciales CONVERSANDO, sin editar YAML a mano.
+  - Persisten en `tool_config.{nombre}` de `config/tool_config.yaml` (archivo
+    propio del store, daemon-owned); los campos de `credential_fields` se
+    cifran en reposo; `show_config` los enmascara.
+  - Si faltan credenciales, `run` devuelve CONFIGURATION REQUIRED instruyendo
+    a pedirlas al usuario — NUNCA reintentar.
+  - El schema generado incorpora `operation` (run/configure/show_config) y
+    fuerza `required: []` — validá los params de 'run' en el placeholder.
+
+  NUNCA diseñes una tool que guarde credenciales en su propio archivo, en
+  variables de entorno o en texto plano dentro del código: ese era el patrón
+  legacy que el protocolo reemplazó.
+
+  ## Ejemplo (sin credenciales)
+
+  ```python
+  create_tool(
+      new_tool_name="weather",
+      tool_description="Obtiene el tiempo actual para una ciudad",
+      parameters_schema={
+          "type": "object",
+          "properties": {
+              "city": {"type": "string", "description": "Nombre de la ciudad"}
+          },
+          "required": ["city"]
+      },
+      skill_instructions="Usa weather cuando el usuario pregunte por el tiempo."
+  )
+  ```
+
+  ## Ejemplo (con credenciales — Tool Config Protocol)
+
+  ```python
+  create_tool(
+      new_tool_name="github_issues",
+      tool_description="Lista y crea issues en repos de GitHub",
+      parameters_schema={
+          "type": "object",
+          "properties": {
+              "repo": {"type": "string", "description": "owner/repo"}
+          },
+          "required": ["repo"]
+      },
+      credential_fields=["api_token"],
+      config_fields=["default_repo"],
+  )
+  ```
+
+  ## Reglas
+
+  - NUNCA sobrescribe una extensión existente.
+  - El `parameters_schema` DEBE tener `"type": "object"` como mínimo.
+  - La tool generada es un placeholder — necesita implementación manual después.
+  - Los nombres van siempre en snake_case.
+tags:
+  - "meta"
+  - "scaffolding"
+  - "generator"
+  - "development"

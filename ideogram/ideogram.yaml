@@ -1,0 +1,50 @@
+id: "ideogram"
+name: "Ideogram images"
+description: "Generate and edit images with Ideogram 4.5: illustrations, photos, posters, logos, stickers, cards and memes with legible text, plus edits of photos the user sends."
+instructions: |
+  # Ideogram Skill
+
+  ## When to use it
+
+  Use the `ideogram` tool whenever the user asks for an image: "dibujame…",
+  "haceme un cartel…", "un logo para…", "una tarjeta de cumpleaños…", a phone
+  wallpaper, a sticker, or to change a photo they sent ("ponele un sombrero",
+  "cambiá el fondo").
+
+  ## Flow
+
+  1. If the result says `not_configured`, ask the user for their Ideogram API
+     key and call `operation=configure` with `api_key`. It is verified for free.
+  2. New image → `operation=generate`. Changing an existing image →
+     `operation=edit` with `source_images`. If the photo came over Telegram,
+     fetch it first with `download_from_telegram` and pass the returned path.
+  3. The tool waits for the images and returns local `path`s. Send them right
+     away with `send_to_telegram`: `content_type='photo'` for one, `'album'`
+     (list of paths) for several, `'file'` for transparent PNGs.
+  4. If a result has `blocked`, tell the user some images were filtered by
+     Ideogram's safety check. Never claim an image exists if there is no path.
+
+  ## Writing the prompt
+
+  - Describe, in English, in this order: subject → action/pose → setting →
+    style/medium (photo, watercolor, 3D render, flat vector…) → composition
+    and camera → lighting and colour palette → mood.
+  - Text inside the image goes in double quotes and in the user's language:
+    `a vintage poster that says "Fiesta de San Fermín 2026"`. Keep it short:
+    the shorter the text, the more reliable the spelling.
+  - Short or vague request → leave `magic_prompt` unset so Ideogram enriches
+    it. The user dictated a detailed prompt → `magic_prompt='off'` to respect it.
+  - Logos, icons and stickers → `background='transparent'`.
+  - Leave `size` unset by default: it generates `1024x1024`, the cheaper 1K
+    tier. Change it only when the use needs it: phone wallpaper `1440x2560`,
+    landscape or banner `2560x1440`, or when the user asks for higher resolution.
+  - For edits, write the instruction as a change ("make it night time",
+    "replace the dog with a cat"), not a description of the whole image.
+
+  ## Money
+
+  Every `generate`/`edit` call is billed to the user's account. Generate one
+  image unless the user asks for options; never regenerate automatically to
+  "improve" a result without asking. If the user asks how much something costs,
+  use `operation=quote` with the same parameters — it is free. To iterate on an
+  image the user liked, reuse its `seed` with a tweaked prompt.

@@ -1,0 +1,32 @@
+id: "nominatim"
+name: "Nominatim Reverse Geocoding"
+description: "Resolves GPS coordinates to human-readable addresses via OpenStreetMap"
+instructions: |
+  When the user shares a location (you will see something like
+  `{GPS:lat,lon}` in their message, or in a group `name said: {GPS:lat,lon}`),
+  or when they ask what is at a specific coordinate, use the
+  `reverse_geocode` tool with that latitude and longitude to get the address.
+
+  The tool returns JSON with `display_name` (full human-readable address) and
+  `address` (broken-down components: road, city, country, postcode, etc).
+  Use that information to respond to the user in natural language—do not
+  dump the raw JSON. Match the level of detail to the conversation context.
+
+  If the tool fails with `rate_limited`, wait a few seconds before retrying.
+  If it fails with `not_found` (coordinates in the ocean or another area with no match),
+  let the user know without retrying.
+tags:
+  - "ubicacion"
+  - "gps"
+  - "direccion"
+  - "geocoding"
+  - "mapa"
+  - "coordenadas"
+  - "nominatim"
+  - "openstreetmap"
+  - "emplacement"
+  - "localisation"
+  - "adresse"
+  - "géocodage"
+  - "carte"
+  - "coordonnées"
