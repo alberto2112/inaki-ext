@@ -12,6 +12,7 @@ optionally skills) that Inaki auto-discovers at startup.
 | `math_calculator` | `math_calculator` | Precise arithmetic, algebra, trigonometry, logs | — |
 | `ideogram` | `ideogram` | Generates and edits images with Ideogram 4.5 | [Ideogram API key](https://ideogram.ai) |
 | `treblo` | `treblo` | Generates songs with Treblo (Melodia) | [Treblo API key](https://treblo.com/developers) |
+| `web_search` | `web_search` | Searches the web with Tavily | [Tavily API key](https://tavily.com) |
 
 No extra Python dependencies: everything they import (`httpx`, `pyyaml`) already ships with Inaki.
 
