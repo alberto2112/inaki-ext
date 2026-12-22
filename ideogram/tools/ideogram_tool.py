@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from typing import Any
 
 from inaki.tools import IToolConfigStore
@@ -189,6 +190,10 @@ class IdeogramTool(ITool):
     @staticmethod
     def _is_failure(result: Any) -> bool:
         return isinstance(result, dict) and result.get("success") is False
+
+    def can_interrupt(self, kwargs: Mapping[str, Any]) -> bool:
+        """Un /stop corta la espera de la imagen, nunca el guardado de la API key."""
+        return str(kwargs.get("operation", "")).strip().lower() in {"generate", "edit"}
 
     async def execute(self, **kwargs: Any) -> ToolResult:
         result = await _get_engine(self._config_store).execute(**kwargs)

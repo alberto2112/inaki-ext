@@ -34,6 +34,7 @@ _SENSITIVE_FIELDS: frozenset[str] = frozenset({"api_key"})
 
 class WebSearchTool(ITool):
     name = "web_search"
+    interruptible = True  # solo lectura: un /stop la corta sin efectos
     description = (
         "Search the internet for current, real-time, or external information via Tavily. "
         "Use this whenever the user asks about recent events, news, prices, weather, "
