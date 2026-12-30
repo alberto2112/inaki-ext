@@ -1,0 +1,35 @@
+id: "inaki_cli"
+name: "CLI de Inaki"
+description: "Consultar y administrar Inaki a través de su propio CLI: estado, logs, usuarios, tareas, config, memoria, backups"
+instructions: |
+  ## Cuándo usar `inaki_cli`
+
+  Usá `inaki_cli` para consultar o administrar Inaki a través de su propio CLI (estado del
+  servicio, usuarios, tareas programadas, config efectiva, recuerdos, historial, sesiones,
+  backups, tools). Preferila a `shell_exec` para eso: no pasa por el shell.
+
+  - Lectura (corre en cualquier turno): `status`, `logs`, `users.list`, `users.show`,
+    `users.links`, `scheduler.list`, `scheduler.show`, `config.show`, `config.get`,
+    `memory.list`, `memory.search`, `memory.show`, `history.search`, `history.last`,
+    `history.export`, `sessions.list`, `sessions.show`, `sessions.find`, `backup.inspect`,
+    `tool.list`, `knowledge.list`, `knowledge.stats`, `knowledge.docs`.
+  - Escritura (solo en turno de operador): `users.token`, `users.add`, `users.role`,
+    `users.agents`, `users.rename`, `users.revoke`, `users.unlink`, `users.remove`,
+    `scheduler.enable`, `scheduler.disable`, `scheduler.run`, `scheduler.rm`, `memory.delete`,
+    `backup.export`, `tool.run`, `knowledge.ingest`, `knowledge.index`, `knowledge.delete`,
+    `reload`, `consolidate`.
+
+  `args` es una lista de argumentos que se añaden tal cual al comando, sin shell.
+  Ejemplos: `inaki_cli(operation="users.show", args=["alberto"])`,
+  `inaki_cli(operation="logs", args=["-n","50"])`.
+  Si el comando falla, el resultado trae `success=false` y el exit code en `error`.
+  No hay que usar `--follow` ni comandos interactivos: la tool corta por timeout.
+  Nunca escupas tokens o claves en el chat: si generás un token, decí dónde se guardó.
+tags:
+  - "cli"
+  - "inaki"
+  - "administracion"
+  - "usuarios"
+  - "tareas"
+  - "logs"
+  - "backups"
