@@ -6,7 +6,7 @@ optionally skills) that Inaki auto-discovers at startup.
 
 | Extension | Tool name | What it does | Needs |
 |---|---|---|---|
-| `shell_exec` | `shell_exec` | Runs shell commands on the host (900 s timeout) | — (see [Security](#security)) |
+| `shell_exec` | `shell_exec` | Runs shell commands on the host (`timeout` per call, 900 s by default and at most) | — (see [Security](#security)) |
 | `tool_factory` | `create_tool` | Scaffolds a new extension (manifest, tool, optional skill) in `~/.inaki/ext/` | — |
 | `nominatim` | `reverse_geocode` | Turns GPS coordinates into an address via OpenStreetMap Nominatim | Internet access |
 | `math_calculator` | `math_calculator` | Precise arithmetic, algebra, trigonometry, logs | — |
